@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nada — Pemutar Musik Pribadi</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <h1 class="logo"><span class="eq playing"><i></i><i></i><i></i></span> Nada</h1>
+    <nav id="nav">
+      <button data-view="home" class="active">Home</button>
+      <button data-view="library">My Library</button>
+      <button data-view="all">All Songs</button>
+      <button data-view="recent">Recently Played</button>
+      <button data-view="favorites">Favorit</button>
+      <button data-view="playlist">Playlist</button>
+    </nav>
+    <button id="account">Login sinkronisasi</button>
+    <p id="storageInfo" class="muted"></p>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <h2 id="greeting">Halo</h2>
+        <p id="count" class="muted">0 lagu</p>
+      </div>
+      <button id="addBtn" class="primary">+ Add Songs</button>
+      <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.opus" multiple hidden>
+    </header>
+
+    <section id="featuredSection">
+      <h3>Featured Music</h3>
+      <div id="featured"></div>
+    </section>
+
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Cari judul atau penyanyi" aria-label="Cari lagu">
+      <select id="sort" aria-label="Urutkan">
+        <option value="default">Urutan asli</option>
+        <option value="title">Nama (A–Z)</option>
+        <option value="duration">Durasi</option>
+      </select>
+    </div>
+
+    <h3 id="viewTitle">Semua lagu</h3>
+    <div id="playlistBar"></div>
+    <ul id="songList"></ul>
+    <div id="empty" hidden>
+      <div class="disc"></div>
+      <p id="emptyText"></p>
+    </div>
+  </main>
+
+  <footer class="player">
+    <div class="now">
+      <div id="cover" class="cover">♪</div>
+      <div class="info">
+        <strong id="title">Belum ada lagu</strong>
+        <span id="artist" class="muted">Pilih lagu untuk diputar</span>
+      </div>
+      <span id="eq" class="eq"><i></i><i></i><i></i></span>
+    </div>
+    <div class="center">
+      <div class="controls">
+        <button id="shuffle" title="Shuffle" aria-label="Shuffle">⇄</button>
+        <button id="prev" title="Sebelumnya" aria-label="Sebelumnya">|◀</button>
+        <button id="play" class="primary" title="Play/Pause" aria-label="Play atau Pause">▶</button>
+        <button id="next" title="Berikutnya" aria-label="Berikutnya">▶|</button>
+        <button id="repeat" title="Repeat" aria-label="Repeat">↻</button>
+      </div>
+      <div class="progress">
+        <span id="current">0:00</span>
+        <input type="range" id="seek" min="0" max="100" value="0" step="0.1" aria-label="Posisi lagu">
+        <span id="duration">0:00</span>
+      </div>
+    </div>
+    <div class="volume">
+      <button id="mute">Mute</button>
+      <input type="range" id="volume" min="0" max="1" step="0.01" aria-label="Volume">
+    </div>
+  </footer>
+
+  <dialog id="loginBox">
+    <form method="dialog" id="loginForm">
+      <h3>Login</h3>
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button class="primary" value="login">Masuk</button>
+      <button value="cancel" formnovalidate>Batal</button>
+    </form>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <audio id="audio"></audio>
+
+  <!-- Library pembaca info lagu (judul, penyanyi, cover) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jsmediatags/3.9.5/jsmediatags.min.js"></script>
+  <script src="app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="cloud.js"></script>
+</body>
+</html>
